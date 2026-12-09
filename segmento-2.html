@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mis postulaciones — Conecta Empleo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="postulaciones">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CE</span>
+        <span>Conecta Empleo</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="./index.html">Buscar prácticas</a></li>
+          <li><a href="./segmento-2.html" aria-current="page">Mis postulaciones</a></li>
+          <li><a href="./segmento-3.html">Explorar carreras</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <div class="center-column">
+      <div class="page-intro">
+        <span class="segment-tag">Recién egresados</span>
+        <h1>Mis postulaciones</h1>
+        <p>Haz seguimiento a tus procesos activos, revisa el historial de etapas y decide tu siguiente paso o retira una postulación con confirmación.</p>
+      </div>
+
+      <div id="feedback-bar" class="feedback-bar is-hidden" role="status" aria-live="polite"></div>
+
+      <!-- Buscador por empresa y filtro por estado -->
+      <section class="panel filters-panel" aria-labelledby="filtros-postulaciones-titulo">
+        <h2 id="filtros-postulaciones-titulo" class="sr-only">Buscador y filtro de postulaciones</h2>
+        <div class="filters-grid">
+          <div class="field">
+            <label for="search-empresa">Buscar por empresa</label>
+            <input id="search-empresa" type="search" placeholder="Ej. Soluciones Andinas, FinTech Sur..." />
+          </div>
+          <div class="field">
+            <label for="filter-estado">Estado</label>
+            <select id="filter-estado">
+              <option value="todos">Todos los estados</option>
+              <option value="En revisión">En revisión</option>
+              <option value="Entrevista agendada">Entrevista agendada</option>
+              <option value="Prueba técnica">Prueba técnica</option>
+              <option value="Retirada">Retirada</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filters-footer">
+          <div id="active-filters-postulaciones" class="active-filters" aria-live="polite">
+            <span>Filtros activos: Ninguno</span>
+          </div>
+          <button id="btn-clear-postulaciones" type="button" class="btn btn-ghost btn-sm">Limpiar filtros</button>
+        </div>
+      </section>
+
+      <!-- Lista central de postulaciones -->
+      <section aria-labelledby="lista-postulaciones-titulo">
+        <div class="section-head">
+          <h2 id="lista-postulaciones-titulo">Postulaciones registradas</h2>
+          <span id="postulaciones-count" class="count-text"></span>
+        </div>
+        <div id="postulaciones-list" class="card-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal de confirmación para retirar postulación (Prevención de errores) -->
+  <div id="withdraw-modal-backdrop" class="modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="withdraw-modal-title" aria-describedby="withdraw-modal-desc">
+    <div class="modal-dialog">
+      <h2 id="withdraw-modal-title">Confirmar retiro de postulación</h2>
+      <p id="withdraw-modal-desc"></p>
+      <div class="modal-actions">
+        <button id="btn-cancel-withdraw" type="button" class="btn btn-secondary">Cancelar</button>
+        <button id="btn-confirm-withdraw" type="button" class="btn btn-danger-solid">Confirmar retiro</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    Conecta Empleo · Prototipo web estático con datos de ejemplo y Simulación de IA.
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buscar prácticas — Conecta Empleo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="practicas">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CE</span>
+        <span>Conecta Empleo</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="./index.html" aria-current="page">Buscar prácticas</a></li>
+          <li><a href="./segmento-2.html">Mis postulaciones</a></li>
+          <li><a href="./segmento-3.html">Explorar carreras</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <div class="page-intro">
+      <span class="segment-tag">Estudiantes</span>
+      <h1>Buscar prácticas</h1>
+      <p>Filtra vacantes por área o modalidad, revisa los requisitos antes de postular y guarda las oportunidades que te interesen.</p>
+    </div>
+
+    <div id="feedback-bar" class="feedback-bar is-hidden" role="status" aria-live="polite"></div>
+
+    <!-- Buscador y filtros (Clasificación múltiple + Reconocimiento antes que recuerdo) -->
+    <section class="panel filters-panel" aria-labelledby="filtros-practicas-titulo">
+      <h2 id="filtros-practicas-titulo" class="sr-only">Buscador y filtros de prácticas</h2>
+      <div class="filters-grid">
+        <div class="field">
+          <label for="search-practicas">Buscar por cargo o empresa</label>
+          <input id="search-practicas" type="search" placeholder="Ej. UX, Analista, NubeAndina..." />
+        </div>
+        <div class="field">
+          <label for="filter-area">Área</label>
+          <select id="filter-area">
+            <option value="todas">Todas las áreas</option>
+            <option value="Tecnología">Tecnología</option>
+            <option value="Diseño">Diseño</option>
+            <option value="Datos">Datos</option>
+            <option value="Marketing">Marketing</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-modalidad">Modalidad</label>
+          <select id="filter-modalidad">
+            <option value="todas">Todas las modalidades</option>
+            <option value="Remoto">Remoto</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Presencial">Presencial</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters-footer">
+        <div id="active-filters-practicas" class="active-filters" aria-live="polite">
+          <span>Filtros activos: Ninguno</span>
+        </div>
+        <button id="btn-clear-practicas" type="button" class="btn btn-ghost btn-sm">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <!-- Simulación de IA: Sugerir práctica -->
+    <section class="ai-panel" aria-labelledby="ai-practicas-titulo">
+      <div class="ai-header">
+        <div class="ai-title-wrap">
+          <span class="ai-badge">Simulación de IA</span>
+          <h2 id="ai-practicas-titulo" style="margin:0; font-size:1.05rem;">Asistente de prácticas</h2>
+        </div>
+        <button id="btn-ai-practica" type="button" class="btn btn-primary btn-sm">Sugerir práctica</button>
+      </div>
+      <p class="ai-disclaimer">Usa tus filtros activos y preferencias para destacar una vacante de ejemplo y explicar por qué encaja. Puedes editar tus preferencias o descartar la sugerencia en cualquier momento.</p>
+
+      <div id="ai-practica-output" class="ai-result" hidden></div>
+    </section>
+
+    <!-- Distribución izquierda (tarjetas) / derecha (vacante seleccionada) -->
+    <div class="split-layout">
+      <section aria-labelledby="lista-vacantes-titulo">
+        <div class="section-head">
+          <h2 id="lista-vacantes-titulo">Vacantes disponibles</h2>
+          <span id="practicas-count" class="count-text"></span>
+        </div>
+        <div id="practicas-list" class="card-list"></div>
+      </section>
+
+      <aside id="practica-detail-panel" class="panel detail-panel" aria-labelledby="detalle-vacante-titulo" tabindex="-1">
+        <div class="section-head">
+          <h2 id="detalle-vacante-titulo">Detalle de la vacante</h2>
+        </div>
+        <div id="practica-detail-content" class="detail-empty">
+          Selecciona «Ver requisitos» en una tarjeta para consultar los detalles de la práctica.
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Conecta Empleo · Prototipo web estático con datos de ejemplo y Simulación de IA.
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explorar carreras — Conecta Empleo</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body data-page="carreras">
+  <a class="skip-link" href="#contenido-principal">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CE</span>
+        <span>Conecta Empleo</span>
+      </a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <ul>
+          <li><a href="./index.html">Buscar prácticas</a></li>
+          <li><a href="./segmento-2.html">Mis postulaciones</a></li>
+          <li><a href="./segmento-3.html" aria-current="page">Explorar carreras</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <div class="page-intro">
+      <span class="segment-tag">Cambio de rubro</span>
+      <h1>Explorar carreras</h1>
+      <p>Filtra rutas profesionales por sector o modalidad, compara hasta dos opciones lado a lado y revisa qué habilidades te faltan según tu perfil.</p>
+    </div>
+
+    <div id="feedback-bar" class="feedback-bar is-hidden" role="status" aria-live="polite"></div>
+
+    <!-- Filtros por sector y modalidad -->
+    <section class="panel filters-panel" aria-labelledby="filtros-carreras-titulo">
+      <h2 id="filtros-carreras-titulo" class="sr-only">Filtros de rutas profesionales</h2>
+      <div class="filters-grid">
+        <div class="field">
+          <label for="filter-sector">Sector</label>
+          <select id="filter-sector">
+            <option value="todos">Todos los sectores</option>
+            <option value="Tecnología">Tecnología</option>
+            <option value="Datos">Datos</option>
+            <option value="Producto y Diseño">Producto y Diseño</option>
+            <option value="Operaciones Digitales">Operaciones Digitales</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-carrera-modalidad">Modalidad</label>
+          <select id="filter-carrera-modalidad">
+            <option value="todas">Todas las modalidades</option>
+            <option value="Remoto">Remoto</option>
+            <option value="Híbrido">Híbrido</option>
+            <option value="Presencial">Presencial</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filters-footer">
+        <div id="active-filters-carreras" class="active-filters" aria-live="polite">
+          <span>Filtros activos: Ninguno</span>
+        </div>
+        <button id="btn-clear-carreras" type="button" class="btn btn-ghost btn-sm">Limpiar filtros</button>
+      </div>
+    </section>
+
+    <!-- Simulación de IA: Sugerir ruta -->
+    <section class="ai-panel" aria-labelledby="ai-carreras-titulo">
+      <div class="ai-header">
+        <div class="ai-title-wrap">
+          <span class="ai-badge">Simulación de IA</span>
+          <h2 id="ai-carreras-titulo" style="margin:0; font-size:1.05rem;">Orientador de cambio de rubro</h2>
+        </div>
+        <button id="btn-ai-ruta" type="button" class="btn btn-primary btn-sm">Sugerir ruta</button>
+      </div>
+      <p class="ai-disclaimer">Selecciona las habilidades que ya tienes para simular qué ruta encaja mejor con tu perfil. Puedes modificar tu selección y recalcular o descartar la sugerencia.</p>
+
+      <div class="skills-grid" id="user-skills-picker" role="group" aria-label="Habilidades de tu perfil"></div>
+
+      <div id="ai-ruta-output" class="ai-result" hidden></div>
+    </section>
+
+    <!-- Distribución izquierda (opciones) / derecha (comparación de hasta dos rutas) -->
+    <div class="split-layout-compare">
+      <section aria-labelledby="lista-carreras-titulo">
+        <div class="section-head">
+          <h2 id="lista-carreras-titulo">Rutas profesionales</h2>
+          <span id="carreras-count" class="count-text"></span>
+        </div>
+        <div id="carreras-list" class="card-list"></div>
+      </section>
+
+      <aside class="panel detail-panel" aria-labelledby="comparacion-titulo">
+        <div class="section-head">
+          <h2 id="comparacion-titulo">Comparación de rutas (máx. 2)</h2>
+          <span id="compare-count-badge" class="badge badge-info">0 de 2 agregadas</span>
+        </div>
+
+        <div id="compare-slots" class="compare-slots" aria-label="Rutas seleccionadas para comparar"></div>
+
+        <div class="compare-controls">
+          <p id="compare-helper" class="helper-note">Agrega 2 rutas para activar la comparación.</p>
+          <button id="btn-compare-routes" type="button" class="btn btn-primary" disabled>Comparar</button>
+        </div>
+
+        <div id="compare-table-area"></div>
+        <div id="missing-skills-area" hidden></div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    Conecta Empleo · Prototipo web estático con datos de ejemplo y Simulación de IA.
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
